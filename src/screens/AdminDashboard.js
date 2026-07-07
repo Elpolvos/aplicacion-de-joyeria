@@ -40,7 +40,8 @@ export default function AdminDashboard({ navigation }) {
     <View style={styles.productRow}>
       <View style={{ flex: 1 }}>
         <Text style={styles.name}>{item.nombre}</Text>
-        <Text>Stock: {item.cantidad_disponible}</Text>
+        <Text numberOfLines={1} style={styles.desc}>{item.descripcion}</Text>
+        <Text>Stock: {item.cantidad_disponible} | ${item.precio_base}</Text>
       </View>
       <View style={styles.actions}>
         <Button title="Edit" onPress={() => navigation.navigate('ProductForm', { producto: item })} />
@@ -53,9 +54,10 @@ export default function AdminDashboard({ navigation }) {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>Panel Admin</Text>
-        <View style={{ flexDirection: 'row', gap: 10 }}>
-            <Button title="Añadir" onPress={() => navigation.navigate('ProductForm')} />
-            <Button title="Salir" color="gray" onPress={() => navigation.replace('Login')} />
+        <View style={{ flexDirection: 'row', gap: 5 }}>
+            <Button title="Usuarios" color="orange" onPress={() => navigation.navigate('UserManagement')} />
+            <Button title="+" onPress={() => navigation.navigate('ProductForm')} />
+            <Button title="LogOut" color="gray" onPress={() => navigation.replace('Login')} />
         </View>
       </View>
       <FlatList
@@ -74,15 +76,16 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   header: {
-    padding: 20,
+    padding: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 1,
     borderBottomColor: '#eee',
+    backgroundColor: '#f8f9fa'
   },
   title: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: 'bold',
   },
   list: {
@@ -98,6 +101,10 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 16,
     fontWeight: 'bold',
+  },
+  desc: {
+    color: '#666',
+    fontSize: 12
   },
   actions: {
     flexDirection: 'row',

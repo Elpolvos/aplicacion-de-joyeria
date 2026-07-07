@@ -12,16 +12,24 @@ export default function LoginScreen({ navigation }) {
       return;
     }
 
-    const user = await login(email, password);
-    if (user) {
-      if (user.rol === 'admin') {
-        navigation.replace('AdminDashboard');
+    try {
+      const user = await login(email, password);
+      if (user) {
+        if (user.rol === 'admin') {
+          navigation.replace('AdminDashboard', { user });
+        } else {
+          navigation.replace('UserDashboard', { user });
+        }
       } else {
-        navigation.replace('UserDashboard');
+        Alert.alert('Error', 'Credenciales incorrectas');
       }
-    } else {
-      Alert.alert('Error', 'Credenciales incorrectas');
+    } catch (error) {
+      Alert.alert('Acceso Denegado', error.message);
     }
+  };
+
+  const handleGuest = () => {
+    navigation.replace('UserDashboard', { user: { rol: 'invitado', nombre: 'Invitado' } });
   };
 
   return (
@@ -43,6 +51,9 @@ export default function LoginScreen({ navigation }) {
         secureTextEntry
       />
       <Button title="Iniciar Sesión" onPress={handleLogin} />
+      <View style={{ marginVertical: 10 }}>
+        <Button title="Entrar como Invitado" color="#666" onPress={handleGuest} />
+      </View>
       <View style={styles.info}>
         <Text>Admin: admin@joyeria.com / admin123</Text>
         <Text>User: user@joyeria.com / user123</Text>
